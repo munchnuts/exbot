@@ -4,11 +4,14 @@ services:
   exbot:
     build: .
     restart: unless-stopped
+    user: "1000:1000"                   # run as your normal user, not root
     env_file: .env
     environment:
       DB_PATH: /data/exbot.db
     volumes:
       - exbot-data:/data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
 
 volumes:
   exbot-data:
