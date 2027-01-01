@@ -1,0 +1,14 @@
+name: exbot  # fixed, so the folder can be renamed without losing the data
+
+services:
+  exbot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /data/exbot.db
+    volumes:
+      - exbot-data:/data
+
+volumes:
+  exbot-data:
