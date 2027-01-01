@@ -89,7 +89,7 @@ def test_month_filter_covers_every_sheet(store):
 
 
 def test_spread_sheet_lists_rules_that_are_not_deleted(store):
-    store.add_rule(1, RuleSpec("spread", Expense("insurance", 500000, "AIA", "yearly"), "202611", "202710"))
+    store.add_rule(1, RuleSpec("spread", Expense("insurance", 500000, "Acme", "yearly"), "202611", "202710"))
     stopped = store.add_rule(2, RuleSpec("spread", Expense("gym", 1200), "202701", "202701"))
     deleted = store.add_rule(3, RuleSpec("spread", Expense("typo", 1200), "202701", "202702"))
     store.add_rule(4, RuleSpec("recur", Expense("claude", 3000), "202701", None))
@@ -98,7 +98,7 @@ def test_spread_sheet_lists_rules_that_are_not_deleted(store):
     ws = export(store)["Spread payments"]
     assert "full amount once" in ws["A1"].value
     assert [[v or "" for v in r] for r in rows(ws, 4)] == [
-        ["insurance", 5000, "AIA", "yearly", datetime(2026, 11, 1), datetime(2027, 10, 1), 12, 416.67, "Active"],
+        ["insurance", 5000, "Acme", "yearly", datetime(2026, 11, 1), datetime(2027, 10, 1), 12, 416.67, "Active"],
         ["gym", 12, "", "", datetime(2027, 1, 1), datetime(2027, 1, 1), 1, 12, "Stopped"]]
 
 
